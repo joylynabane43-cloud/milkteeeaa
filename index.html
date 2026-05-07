@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BobaBliss Milk Tea Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-block">
+          <div class="brand-mark">B</div>
+          <div>
+            <p class="brand-name">BobaBliss</p>
+            <p class="brand-tag">Milk tea for the modern soul</p>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#" class="nav-active">Menu</a>
+          <a href="#">Seasonal</a>
+          <a href="#">Subscriptions</a>
+          <a href="#">Locations</a>
+        </nav>
+      </div>
+      <div class="topbar-actions">
+        <label class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="global-search" type="search" placeholder="Search drinks..." />
+        </label>
+        <button class="icon-btn" type="button" aria-label="Cart status" id="cart-toggle-btn">
+          <span class="icon">🛒</span>
+          <span class="badge" id="top-cart-badge">0</span>
+        </button>
+        <button class="hamburger-btn" id="filter-toggle-btn" aria-label="Toggle filters">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Cart Drawer -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <div class="page-grid">
+      <!-- FILTER PANEL -->
+      <aside class="filter-panel" id="filter-panel">
+        <div class="panel-heading">
+          <p class="panel-title">Filters</p>
+          <p class="panel-copy">Refine your selection</p>
+          <button class="close-panel-btn" id="close-filter-btn">✕</button>
+        </div>
+        <div class="filter-card">
+          <div class="filter-section-title">Category</div>
+          <div class="category-list" id="category-list"></div>
+        </div>
+        <div class="filter-card">
+          <div class="filter-section-title">Price Range</div>
+          <div class="price-range">
+            <input id="price-range" type="range" min="100" max="600" step="25" value="600" />
+            <div class="price-values">
+              <span>₱100</span>
+              <span id="price-max">₱600</span>
+            </div>
+          </div>
+        </div>
+        <button id="reset-filters" class="btn btn-secondary">Reset All</button>
+      </aside>
+
+      <!-- MENU PANEL -->
+      <main class="menu-panel">
+        <div class="menu-header">
+          <div>
+            <p class="section-eyebrow">Our Drinks</p>
+            <h1>Curated milk teas for the modern soul.</h1>
+          </div>
+          <div class="sort-pill">
+            <span>⊞</span> Sort by: Popular
+          </div>
+        </div>
+        <div class="products-grid" id="product-grid"></div>
+      </main>
+
+      <!-- CART PANEL -->
+      <aside class="cart-panel" id="cart-panel">
+        <div class="panel-heading">
+          <p class="panel-title">Your Bag</p>
+          <p class="panel-copy">Track order items, quantities, and total.</p>
+          <button class="close-panel-btn" id="close-cart-btn">✕</button>
+        </div>
+        <div class="cart-summary">
+          <div class="cart-row">
+            <span>Items</span>
+            <span id="cart-count">0</span>
+          </div>
+          <div class="cart-row">
+            <span>Status</span>
+            <span id="cart-status">Cart is empty</span>
+          </div>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+          <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cart-total">₱0.00</strong>
+          </div>
+          <div class="cart-actions">
+            <button id="clear-cart" class="btn btn-outline">Clear Cart</button>
+            <button id="checkout-btn" class="btn btn-primary">Checkout</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
